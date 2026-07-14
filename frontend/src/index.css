@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  background: #f1f5f9;
+
+  color: #1e293b;
+
+}
+
+
+
+/* ESTRUCTURA PRINCIPAL */
+
+.app-layout {
+
+  display: flex;
+
+  min-height: 100vh;
+
+}
+
+
+
+/* MENU LATERAL */
+
+.sidebar {
+
+  width:270px;
+
+  background:
+  linear-gradient(
+    180deg,
+    #082f49,
+    #0c4a6e
+  );
+
+  color:white;
+
+  padding:30px 20px;
+
+  position:relative;
+
+  overflow:hidden;
+
+}
+
+
+/* CIELO ESTRELLADO */
+
+.sidebar::before {
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background-image:
+  radial-gradient(circle, white 1px, transparent 1px);
+
+  background-size:
+  35px 35px;
+
+  opacity:.18;
+
+}
+
+
+/* MANTENER CONTENIDO ENCIMA */
+
+.sidebar > * {
+
+  position:relative;
+
+  z-index:1;
+
+}
+
+
+
+.sidebar h2 {
+
+  font-size: 26px;
+
+  margin-bottom: 35px;
+
+}
+
+
+
+/* NAVEGACION */
+
+.sidebar ul {
+
+  list-style: none;
+
+}
+
+
+
+.sidebar li {
+
+  margin-bottom: 8px;
+
+}
+
+
+
+.sidebar a {
+
+  display: block;
+
+  color: #cbd5e1;
+
+  text-decoration: none;
+
+  padding: 12px 15px;
+
+  border-radius: 8px;
+
+  transition: 0.3s;
+
+}
+
+
+
+.sidebar a:hover {
+
+  background: #1e293b;
+
+  color:white;
+
+}
+
+
+
+/* AREA PRINCIPAL */
+
+.main-container {
+
+  flex:1;
+
+}
+
+
+
+/* BARRA SUPERIOR */
+
+.topbar {
+
+  background:white;
+
+  padding:20px 30px;
+
+  border-bottom:1px solid #e2e8f0;
+
+}
+
+
+
+.topbar h1 {
+
+  font-size:22px;
+
+}
+
+
+
+/* CONTENIDO */
+
+.content {
+
+  padding:30px;
+
+}
+
+
+
+/* DASHBOARD */
+
+.dashboard-grid {
+
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  gap:20px;
+
+  margin-top:30px;
+
+}
+
+
+
+/* TARJETAS */
+
+.stat-card {
+
+  background:white;
+
+  padding:25px;
+
+  border-radius:15px;
+
+  box-shadow:
+
+  0 8px 20px rgba(15,23,42,0.08);
+
+  cursor:pointer;
+
+  transition:all .3s ease;
+
+}
+
+
+
+.stat-card:hover {
+
+  transform:translateY(-6px);
+
+  box-shadow:
+
+  0 12px 25px rgba(15,23,42,0.15);
+
+}
+
+
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .dashboard-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+  }
+
+}
+
+
+
+@media(max-width:600px){
+
+  .sidebar{
+
+    display:none;
+
+  }
+
+
+  .dashboard-grid{
+
+    grid-template-columns:1fr;
+
+  }
+
+}
